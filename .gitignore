@@ -1,0 +1,12 @@
+node_modules/
+dist/
+data/*
+!data/README.md
+__pycache__/
+.venv/
+.env*
+*.log
+.tools/
+test-results/
+playwright-report/
+*.tsbuildinfo
