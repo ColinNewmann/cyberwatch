@@ -90,7 +90,7 @@ export function leaf(tree: number[][], x: number[], path?: number[]) {
   }
   return tree[i].slice(1);
 }
-// Match sklearn's mean of leaf distributions, not a vote of winning classes.
+// Average leaf distributions across trees to match scikit-learn.
 export function predict(forest: Forest, x: number[]) {
   const p = [0, 0, 0, 0];
   for (const tree of forest) leaf(tree, x).forEach((v, i) => (p[i] += v));

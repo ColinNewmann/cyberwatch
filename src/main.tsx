@@ -480,7 +480,7 @@ function App({
             )}
             <div className="spacer" />
             <span>
-              {t("抽樣回放 · 非原始時間軸", "Sample replay · shuffled order")}
+              {t("抽樣回放 · 依洗牌後序號排列", "Sample replay · shuffled order")}
             </span>
             <span>
               {busy ? "…" : "RF × 36"} · {t("瀏覽器推論", "Local inference")}

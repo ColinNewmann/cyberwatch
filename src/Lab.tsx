@@ -38,8 +38,8 @@ export function Lab({
         <h1>{t("泛化實驗", "Generalization lab")}</h1>
         <p>
           {t(
-            "固定同一組測試資料，每列重新訓練 36 棵樹。色格顯示各原始子類別被正確歸入四大類的比率。外框標明訓練時完全留出的變種。",
-            "Same test records across nine separately trained forests. Each cell measures recall into its mapped class. Outlines mark omitted variants.",
+            "九組模型使用同一批測試資料。每格顯示該子類別的召回率，外框標出訓練時留出的攻擊變種。",
+            "All nine models use the same test set. Each cell shows recall for a subtype. Outlines mark variants held out of training.",
           )}
         </p>
         <div className="overflow">
@@ -183,7 +183,7 @@ export function Lab({
                 <code>{pct(a)}</code>
               </div>
             ))}
-            <h3>Bot · {t("未納入四類訓練", "Out of class")}</h3>
+            <h3>Bot · {t("類別外測試", "Out-of-class test")}</h3>
             <p>
               {t("四類強制分類結果", "Forced predictions")} ·{" "}
               {view.bot.map((n, i) => classes[i] + " " + n).join(" / ")}
@@ -236,8 +236,8 @@ export function Simulator({ model, r, t }: Props) {
         <p>
           {modelName(model, r, t)} ·{" "}
           {t(
-            "用測試集的 TPR 與 FPR 估算每日期望值。假設條件分布不變。每筆流量最多一則告警。",
-            "Daily estimates assume fixed test TPR and FPR, one possible alert per flow.",
+            "模擬器固定各閾值在測試集上的偵測率與誤報率，依每日流量和攻擊比例估算告警數。每筆流量最多觸發一則告警。",
+            "Daily estimates use the test detection and false positive rates at the selected threshold. Each flow can trigger one alert.",
           )}
         </p>
         <div className="halves">
@@ -312,8 +312,8 @@ export function Simulator({ model, r, t }: Props) {
             ))}
             <p>
               {t(
-                "成本只考慮誤報和漏報。審閱量只影響積壓估算。零次觀察不代表真實機率為零。",
-                "Cost includes false alerts and misses. Capacity affects backlog only. Zero observed errors do not guarantee zero risk.",
+                "相對成本 = 誤報數 ＋ 漏報數 × 漏報成本權重。超過每日審閱量的告警計入當日未處理數。",
+                "Relative cost = false alerts + misses × miss weight. Alerts above the daily review budget count as unreviewed.",
               )}
             </p>
           </section>
@@ -332,8 +332,8 @@ export function About({ r, t }: { r: Report; t: T }) {
         </h1>
         <p>
           {t(
-            "本機瀏覽器以 36 棵樹逐筆推論，Label 只用於抽樣、分組與評估。回放順序為固定亂數洗牌，每筆為一條雙向 flow。",
-            "Inference runs in your browser with 36 trees. Labels are used for sampling, grouping and evaluation only. Replay uses shuffled bidirectional flows.",
+            "每筆紀錄是一條雙向流量。瀏覽器逐筆執行 36 棵決策樹，揭露標籤後即可比對預測與資料集分類。",
+            "Each record represents a bidirectional flow. Your browser evaluates 36 trees per flow. Reveal labels to compare predictions with dataset classes.",
           )}
         </p>
         <h3>Seed {r.seed} · Random Forest</h3>
@@ -352,16 +352,16 @@ export function About({ r, t }: { r: Report; t: T }) {
         ))}
         <p>
           {t(
-            "各原始攻擊類別最多 10,000 筆，正常最多 60,000 筆。以 14 個 float32 特徵的雜湊分組切分，未排除相關連線與環境偏差。Bot 單獨評估。",
-            "Up to 10,000 per attack and 60,000 normal. A 14-feature float32 hash groups duplicates. Related sessions and environmental bias may remain. Bot evaluated separately.",
+            "每種攻擊最多抽取 10,000 筆，正常流量最多 60,000 筆。系統依 14 個 float32 特徵的雜湊值分組，將特徵完全相同的紀錄分到同一集合。Bot 另行測試。",
+            "The sample includes up to 10,000 flows per attack and 60,000 normal flows. Hashing all 14 float32 features keeps identical vectors in the same split. Bot flows form a separate test.",
           )}
         </p>
         <p>{r.fields.join(" · ")}</p>
-        <h3>{t("研究限制", "Limitations")}</h3>
+        <h3>{t("測試集與回放樣本", "Test set and replay sample")}</h3>
         <p>
           {t(
-            "回放樣本經過抽樣，與全測試集類別占比不同。原版可能有標註、流量切分與 DoS Hulk 模擬瑕疵。偵測結果不代表入侵成功。",
-            "Replay and full test prevalence differ. Labels, flow segmentation and DoS Hulk simulation have known issues. Predictions do not confirm compromise.",
+            "模型實驗使用全部 19,205 筆測試紀錄。工作區從中分層抽取 2,860 筆，依固定的隨機順序回放。下方 DistriNet 研究分析了原始資料的流量切分、標註方式與 DoS Hulk 模擬過程。",
+            "Experiments use all 19,205 test flows. The workspace replays a stratified sample of 2,860 in a fixed shuffled order. The DistriNet study below examines flow segmentation, labeling and the DoS Hulk simulation.",
           )}
         </p>
         <a

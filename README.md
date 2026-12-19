@@ -6,11 +6,18 @@ A bilingual, browser-based lab for exploring network flow classification on CIC-
 
 ![CyberWatch flow workspace](docs/workspace.png)
 
-## A result worth investigating
+## Slowhttptest holdout experiment
 
-Across the sampled test set, the baseline forest scores **99.80% macro F1**. Remove Slowhttptest from training and the new forest still scores **97.86% macro F1**. Yet only **309 of 881** Slowhttptest flows now reach the combined DoS class. The other 572 are classified as normal. The baseline correctly maps 877 of the same 881 flows.
+Removing Slowhttptest from training produced **568 additional misses** on the same 881 Slowhttptest flows.
 
-Open **Experiments**, click the outlined **35.1%** cell in the last row, and filter to **FN**. Select a flow and compare the baseline output in the inspector. The workspace uses a smaller replay pool, so its counts differ from the full matrix.
+| Training set | Four-class macro F1 | Classified as DDoS / DoS | Classified as normal (misses) | Slowhttptest recall |
+|---|---:|---:|---:|---:|
+| Baseline | 99.80% | 877 | 4 | 99.55% |
+| Slowhttptest held out | 97.86% | 309 | 572 | 35.07% |
+
+Macro F1 averages the four class F1 scores across 19,205 test records. Slowhttptest recall is the fraction of the 881 Slowhttptest flows classified as DDoS / DoS.
+
+Open **Experiments**, click the outlined **35.1%** cell in the last row, and filter to **FN**. Select a flow to compare both models in the inspector. The workspace draws from a stratified sample of 2,860 test flows.
 
 ![Holdout matrix and calibration](docs/experiments.png)
 
@@ -52,10 +59,10 @@ The browser test serves the production bundle under `/cyberwatch/` and checks de
 
 ## Deployment
 
-The included [workflow](.github/workflows/pages.yml) builds and tests changes. With **Settings → Pages → Source → GitHub Actions** enabled, pushes to main publish the static site. Pull requests only run checks. No server, credentials or network capture are needed by the app.
+The [workflow](.github/workflows/pages.yml) builds and tests pull requests. With **Settings → Pages → Source → GitHub Actions** enabled, each successful push to main publishes the static site.
 
-## Scope and credit
+## Replay and data source
 
-This educational replay uses selected numeric features. Predictions indicate agreement with dataset labels. Neither the replay order nor its speed represents network time. No traffic is captured or generated.
+The browser classifies stored flow records in a fixed shuffled order. The horizontal axis tracks replay position. Each track shows the number of flows assigned to that class per interval.
 
 Dataset credit — Iman Sharafaldin, Arash Habibi Lashkari and Ali A. Ghorbani, “Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization,” ICISSP 2018. [UNB CIC-IDS2017](https://www.unb.ca/cic/datasets/ids-2017.html) · [Known issues](https://intrusion-detection.distrinet-research.be/WTMC2021/extended_doc.html) · [Dependency notices](public/notices.txt).

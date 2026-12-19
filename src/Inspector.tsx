@@ -214,23 +214,23 @@ export function Inspector({
                 <p>
                   {t("基準值", "Base")} {pct(explain.base[r.pred])} ·{" "}
                   {t(
-                    "離線計算，解釋模型輸出，無因果含義。",
-                    "Precomputed for the winning class. Not causal.",
+                    "正值拉高預測類別的分數，負值拉低分數。",
+                    "Positive values raise the predicted class score. Negative values lower it.",
                   )}
                 </p>
               </>
             ) : (
               <p>
                 {t(
-                  "TreeSHAP 僅供基準模型使用。點上方色塊檢視各樹實際路徑。",
-                  "TreeSHAP available on baseline. Select a tree above to trace its path.",
+                  "點色塊追蹤決策路徑，或切換到基準模型查看 TreeSHAP。",
+                  "Select a tree to trace its path or switch to Baseline for TreeSHAP.",
                 )}
               </p>
             )}
             <p>
               {t(
-                "森林輸出為各樹葉節點機率平均，未經校準。",
-                "Forest scores average leaf probabilities. Uncalibrated.",
+                "各類分數取 36 棵樹的葉節點機率平均值。",
+                "Class scores average the leaf probabilities across 36 trees.",
               )}
             </p>
           </>
@@ -288,8 +288,8 @@ export function Inspector({
             ))}
             <p>
               {t(
-                "× 表示此模型未使用該欄。視覺化投影使用基準特徵。",
-                "× Excluded from this model. Projection uses baseline fields.",
+                "× 標示模型排除的欄位。PCA 使用基準模型的 14 個特徵。",
+                "× marks excluded fields. PCA uses all 14 baseline features.",
               )}
             </p>
           </>
